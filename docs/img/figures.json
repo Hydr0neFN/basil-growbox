@@ -1,0 +1,15 @@
+{
+  "hydraulics": {
+    "source": "basil.yaml substitutions and number defaults (measured on the rig 2026-09-18, dose set 2026-09-20)",
+    "tank_diameter_cm": 13.5,
+    "tank_depth_cm": 22.5,
+    "sensor_height_cm": 23.8,
+    "full_water_cm": 16.8,
+    "pump_floor_cm": 6,
+    "dose_cm": 1.8,
+    "delivered_cm": 1.9,
+    "drain_back_s": 80,
+    "tray_ml": 500,
+    "tray_usable_ml": 200
+  }
+}

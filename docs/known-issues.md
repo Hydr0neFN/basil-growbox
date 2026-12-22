@@ -59,7 +59,7 @@ NaN walked through three guards in a row, and each one failed for a different re
 The clamp genuinely is there and genuinely does nothing. Display guards are now
 `has_state() && !std::isnan(state)`, and the TANK block gained a `--` else-branch it never had
 — previously a dead tank drew nothing at all, which reads as a broken screen rather than a
-broken sensor. Config validates; not yet flashed.
+broken sensor. The guards are in the current `basil.yaml`.
 
 ## With the tank sensor dead the rig was safe by accident, not by design
 
@@ -119,14 +119,7 @@ This device is not "done." What's genuinely settled and what isn't:
   delivers. Until the port exists, the two calibration buttons below are the sharper version
   of the same risk: they have no dose-based cutoff of their own, only the 130-second pump
   watchdog, so an unattended calibration run can push close to a litre through the tray.
-- **Unexplained:** the `TANK -0.0%` reading visible on the OLED in the hero photo in the
-  [README](../README.md). The tank-percentage sensor is clamped to a 0–100 range in the
-  firmware, so a negative display value on real hardware doesn't yet have a traced cause —
-  it's left here rather than guessed at.
-- **Not yet observed in production:** a full "dawn" half-cycle of the current Home Assistant
+
+- **Not yet observed as of 2026-09-21:** a full "dawn" half-cycle of the current Home Assistant
   light schedule (dusk was verified; dawn had not fired yet as of the last recorded check).
-- **Not yet checked:** whether the gnat-control dry-down (soil pulled down to 22% between
-  waterings) changes how the *following* cycle behaves. A more parched pot plausibly absorbs
-  more water on rewetting than the ~247 ml baseline this document's dose figures are built on,
-  which is exactly the kind of shift that could nudge the drain-fault math. No measurement
-  exists yet either way.
+- **Moot:** whether the gnat-control dry-down (22%) changes the next cycle. The thresholds went back up on 2026-11-07.

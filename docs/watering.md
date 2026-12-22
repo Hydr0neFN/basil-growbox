@@ -1,6 +1,6 @@
 # Watering loop, fungus gnats and safety interlocks
 
-The flow diagram is in the [README](../README.md#how-it-works). This file holds the
+The flow diagram is in the [README](../README.md#one-pump-one-tube). This file holds the
 measurements behind it, the fungus-gnat measures and the interlocks.
 
 ## Dose, overshoot and prime retry
@@ -23,6 +23,11 @@ again if it's still dry.
   restarted. Up to three tries before the cycle aborts as a dry run.
 
 ## Fungus gnat control, part 1: the moisture setpoints
+
+*Update: by 2026-11-07 the gnats were gone and the thresholds went back up to `Water below` 30% and
+`Stop at` 45% (the surface probe topped out at 46–52%, so 55% was never reached). A stone layer
+took over as the barrier, and automatic watering now only runs 08:00–24:00. What follows is how it
+started.*
 
 `Stop at` moved 70% → 55% and `Water below` moved 30% → 22% (2026-09-20): the soil probe sits
 near the surface, so these numbers are effectively an instruction for how wet to keep the top
@@ -97,8 +102,9 @@ through during the build.
   turning it off and back on in between, which could have cut a legitimately re-primed fill
   short.
 - **Drain fault latch — and its actual reset behaviour, which is subtler than it first looks.**
-  If more than 40% of a dose's worth of water hasn't returned to the tank by the end of the
-  drain wait, `drain_fault` latches `on` and takes over the OLED. The automatic 10-minute
+  If more than 60% of a dose's worth of water hasn't returned to the tank by the end of the
+  drain wait (raised from 40% on 2026-11-20: a dry pot kept 0.82 cm of a 2.2 cm flood and tripped a
+  false fault), `drain_fault` latches `on` and takes over the OLED. The automatic 10-minute
   trigger checks the latch and refuses to start a new cycle while it's set — but the manual
   `button.basil_water_now` ("Water now") does **not** check it, and will run a cycle
   regardless. That matters because `drain_fault` is recomputed at the end of *every*
@@ -106,7 +112,10 @@ through during the build.
   returning, the flag clears itself; if the run aborts as a dry run (or never had enough water
   above the floor to attempt a cycle at all), the flag is left exactly as it was.
   `button.basil_clear_drain_fault` is the only path that clears it without running water at
-  all.
+  all. A run can also clear it early: once a near-full flood has drained back after the drain wait.
+- **Probe out of the soil.** A soil voltage above 0.46 V is drier than any soil, so the reading
+  becomes unknown instead of 0%, and every watering gate fails closed. Added after a scouring pad on
+  the surface lifted the probe and opened a run on a pot at 68%.
 - **Tank-empty guard.** `tank_cm < pump_min_cm` triggers `binary_sensor.basil_tank_empty`
   before any cycle is allowed to run; the Home Assistant alert debounces this 5 minutes to
   ride out the ordinary transient dip during an active flood.
@@ -118,5 +127,5 @@ through during the build.
   Pump off — for any reason, including a power cut — means gravity drains the tray back down
   on its own; there is no drain pump or H-bridge to fail in the wrong direction. A welded
   relay contact is the one failure this can't protect against on its own, which is why the
-  tray also has a **mandatory overflow port** back to the tank, sized for the fact that the
-  tank holds roughly ten times what the tray can (~2.3 L tank vs ~200 ml usable tray).
+  design calls for an **overflow port** from the tray back to the tank (the tank holds roughly ten
+  times what the tray can, ~2.3 L vs ~200 ml usable). **It is not built yet.**

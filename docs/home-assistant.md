@@ -9,7 +9,7 @@ with HA's API session for the same limited slot).
 
 | Domain | Purpose |
 |---|---|
-| `sensor` | Soil moisture %, soil voltage (diagnostic), tank %, tank depth, tank distance (diagnostic), box temperature, box humidity, WiFi signal, uptime |
+| `sensor` | Soil moisture %, soil voltage (diagnostic), tank %, tank depth, tank distance (diagnostic), box temperature, box humidity, WiFi signal, uptime, heap free / fragmentation / max block, plus a reset-reason text sensor |
 | `binary_sensor` | Needs water, tank empty, drain fault |
 | `switch` | Grow light (the fill pump is intentionally **not** exposed — an untimed pump switch in someone else's automation is a hazard) |
 | `number` | Dose (cm), Max cycles, Stop at (%), Water below (%), Lockout (h) |
