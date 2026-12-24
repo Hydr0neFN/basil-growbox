@@ -17,12 +17,12 @@ The firmware went through three designs before landing here, and each failure is
    unwanted switch commands). A manual override now sticks until the next scheduled boundary,
    because nothing re-asserts in between.
 
-Current schedule: **07:30–00:30 light (17h), 00:30–07:30 dark (7h)** — shifted from an
+Current schedule: **09:00–00:30 light (15.5h), 00:30–09:00 dark (8.5h)**, set 2026-12-24 — shifted from an
 original 18h design to fit the room it's in. The 18h design target is worth keeping for the
-light-budget math: four rings measured at their brightest controller setting (4.45V / 0.35A
+light-budget math: four rings measured at their brightest controller setting (4.45V × 0.35A
 each = 1.56W/ring, 6.2W total — about 10% of the 60W nameplate) work out to roughly
 187 µmol/m²/s and a Daily Light Integral around 12.1 mol/m²/day at 18h — scaled to the current
-17h schedule, roughly 11.4 mol/m²/day — which sits at or just under the *low* edge of basil's
+15.5h schedule, roughly 10.4 mol/m²/day — which sits under the *low* edge of basil's
 usual 12–16 DLI target, and that estimate is optimistic since it assumes every photon lands on
 the pot. **Mounting clearance matters more than anything else here**: PPFD falls off as
 1/distance², so rings need to sit close to the canopy — about 10cm above it — and the photos
