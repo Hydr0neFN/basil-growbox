@@ -26,7 +26,7 @@ flowchart TD
 
 - A 1.8 cm dose setting draws ~1.9 cm (~247 ml) in ~34 s. About 6 s of that is clearing air from the empty siphon tube.
 - If the level has not moved after 20 s, the pump has lost its prime. It stops for 3 s and tries again, three times at most.
-- The thresholds (`Water below` 30%, `Stop at` 45%, `Lockout` 12 h) are Home Assistant numbers, so they change without reflashing.
+- The thresholds (`Water below` 30%, `Stop at` 45%, `Lockout` 12 h in the yaml, 5 h on my device) are Home Assistant numbers, so they change without reflashing.
 
 ## The box that reset when someone else said hello
 
@@ -69,7 +69,7 @@ Fungus gnats moved in. I dropped the watering thresholds to starve the larvae of
 
 ## Light
 
-Four ring lamps draw 6.2 W together, about a tenth of the 60 W on the box, roughly 11.4 mol/m²/day at the current 17 h (07:30 to 00:30). That is just under the 12 to 16 basil wants, and optimistic. The rings need to sit about 10 cm above the canopy; the leggy stems in the top photo are what happens otherwise. Home Assistant owns the schedule after [three firmware designs failed](docs/grow-light.md).
+Four ring lamps draw 6.2 W together, about a tenth of the 60 W on the box, roughly 10.4 mol/m²/day at the current 15.5 h (09:00 to 00:30, set 2026-12-24). That is under the 12 to 16 basil wants, and optimistic. The rings need to sit about 10 cm above the canopy; the leggy stems in the top photo are what happens otherwise. Home Assistant owns the schedule after [two firmware designs failed](docs/grow-light.md).
 
 ## Hardware
 
