@@ -47,7 +47,7 @@ sequenceDiagram
 
 23 hours and 878 log lines without an exception reset, then I connected a second client and got three in three minutes. Removing `captive_portal:` freed 2008 B of static RAM (48900 → 46892 B) and 40922 B of flash, and the device then ran 12.8 hours straight with Home Assistant alone.
 
-The rule is exactly one API client, ever. Stopping the other one is not enough until the device's own keepalive expires. **The trigger is established; the mechanism is not.** The hypotheses I killed, and one claim about heap that I had to retract, are in [the stability story](docs/stability.md).
+The rule is exactly one API client, ever. Stopping the other one is not enough until the device's own keepalive expires. **The trigger is established; the mechanism is not.** The rejected hypotheses, and one heap claim withdrawn after checking, are in [the stability analysis](docs/stability.md).
 
 ## What guards the pump
 
@@ -101,7 +101,7 @@ esphome run basil.yaml --device COM15        # first flash, over USB
 esphome run basil.yaml --device basil.local  # later, over OTA
 ```
 
-Always pass `--device`; without it ESPHome asks interactively. Set your own timezone and SNTP server in `basil.yaml`. There is no OTA password on purpose: I am more likely to lose it than someone on my LAN is to push firmware.
+Always pass `--device`; without it ESPHome asks interactively. Set your own timezone and SNTP server in `basil.yaml`. There is no OTA password on purpose: on my LAN, the risk of losing the password outweighs the risk of someone pushing firmware.
 
 OTA and the three Python helpers (`trigger-water.py`, `watch-water.py`, `set-numbers.py`) are API clients too. Block Home Assistant first and wait for the device to let go, or you reset it. A clean upload took 18.34 s after ~80 s plus ~2 minutes of waiting. Longer is safer: one reset still came at three minutes ([procedure](docs/ota.md)).
 
