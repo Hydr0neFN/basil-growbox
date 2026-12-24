@@ -19,7 +19,7 @@ The firmware went through three designs before landing here, and each failure is
 
 Current schedule: **09:00–00:30 light (15.5h), 00:30–09:00 dark (8.5h)**, set 2026-12-24 — shifted from an
 original 18h design to fit the room it's in. The 18h design target is worth keeping for the
-light-budget math: four rings measured at their brightest controller setting (4.45V / 0.35A
+light-budget math: four rings measured at their brightest controller setting (4.45V × 0.35A
 each = 1.56W/ring, 6.2W total — about 10% of the 60W nameplate) work out to roughly
 187 µmol/m²/s and a Daily Light Integral around 12.1 mol/m²/day at 18h — scaled to the current
 15.5h schedule, roughly 10.4 mol/m²/day — which sits under the *low* edge of basil's
