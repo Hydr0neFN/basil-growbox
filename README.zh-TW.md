@@ -47,7 +47,7 @@ sequenceDiagram
 
 原本 23 小時、878 行日誌都沒有任何例外重開，我接上第二個客戶端，三分鐘內重開三次。拿掉 `captive_portal:` 之後多出 2008 B 靜態 RAM（48900 → 46892 B）和 40922 B flash，只接 Home Assistant 連跑了 12.8 小時。
 
-規則是任何時候只能有一個 API 客戶端，而且光停掉另一個還不夠，要等裝置自己的 keepalive 逾時。**觸發條件確定了，機制還沒查出來。** 被我推翻的假設，還有一個後來得收回的記憶體說法，都寫在[穩定性的故事](docs/stability.zh-TW.md)。
+規則是任何時候只能有一個 API 客戶端，而且光停掉另一個還不夠，要等裝置自己的 keepalive 逾時。**觸發條件確定了，機制還沒查出來。** 哪些假設已經排除、哪個跟記憶體有關的說法查證後撤回，都寫在[穩定性分析](docs/stability.zh-TW.md)。
 
 ## 泵浦的保護
 
@@ -101,7 +101,7 @@ esphome run basil.yaml --device COM15        # 第一次燒錄，走 USB
 esphome run basil.yaml --device basil.local  # 之後走 OTA
 ```
 
-`--device` 一定要帶，不然 ESPHome 會停下來問你。`basil.yaml` 裡的時區和 SNTP 伺服器要改成你自己的。OTA 刻意不設密碼：我弄丟密碼的機率，比區網裡有人偷推韌體高。
+`--device` 一定要帶，不然 ESPHome 會停下來問你。`basil.yaml` 裡的時區和 SNTP 伺服器要改成你自己的。OTA 刻意不設密碼：以我家的區網來說，密碼弄丟的風險比有人偷推韌體還高。
 
 OTA 和三支 Python 小工具（`trigger-water.py`、`watch-water.py`、`set-numbers.py`）也都是 API 客戶端。先擋住 Home Assistant，等裝置放掉連線，否則它會重開。照這樣等約 80 秒再加 2 分鐘，一次上傳 18.34 秒就過。能等久一點更好：有一次等了三分鐘還是重開（[步驟](docs/ota.zh-TW.md)）。
 
